@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "firecrawl-research-mcp"
+version = "0.1.0"
+description = "Verifiable Firecrawl MCP server & CLI for AI research and coding agents — Search, Map, Scrape with SHA-256 provenance snapshots, citation graphs, and claim verification."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Adarsh Kumar", email = "kumaradarsh1702@gmail.com" },
+]
+keywords = ["firecrawl", "mcp", "model-context-protocol", "ai-agents", "rag", "citation", "research"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+firecrawl-research = "firecrawl_research_mcp.cli:main"
+firecrawl-research-mcp = "firecrawl_research_mcp.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/Adda2003/firecrawl-research-mcp"
+Repository = "https://github.com/Adda2003/firecrawl-research-mcp"
+Issues = "https://github.com/Adda2003/firecrawl-research-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
