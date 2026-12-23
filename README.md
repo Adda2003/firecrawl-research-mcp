@@ -1,8 +1,8 @@
 # firecrawl-research-mcp
 
-**Verifiable Firecrawl MCP Server & CLI for AI Research and Coding Agents.**
+A zero-dependency Python MCP server and CLI built on the Firecrawl v2 REST API (`/v2/search`, `/v2/map`, `/v2/scrape`).
 
-Turn live web pages, documentation sites, and research sources into **SHA-256 provenance snapshots**, **structured citation graphs**, **compact agent docs packs**, and **verbatim claim verifications** — powered by the Firecrawl v2 REST API (`/v2/search`, `/v2/map`, `/v2/scrape`) with **zero external runtime dependencies**.
+It converts live web pages, documentation sites, and research sources into local SHA-256 markdown snapshots, JSON/Markdown citation graphs, compact `llms-context.md` docs packs, and verbatim claim checks for coding and research agents.
 
 ---
 
@@ -50,23 +50,23 @@ Turn live web pages, documentation sites, and research sources into **SHA-256 pr
 
 ---
 
-## 3-Step Quickstart
+## Quickstart
 
-### 1. Install (Python 3.10+, zero runtime dependencies)
+### 1. Install (Python 3.10+, no runtime dependencies)
 ```bash
 git clone https://github.com/Adda2003/firecrawl-research-mcp.git
 cd firecrawl-research-mcp
 pip install -e ".[dev]"
 ```
 
-### 2. Configure your Firecrawl API key
+### 2. Set your Firecrawl API key
 ```bash
 cp .env.example .env
 # Add your key from https://www.firecrawl.dev/app/api-keys
 export FIRECRAWL_API_KEY="fc-your-api-key-here"
 ```
 
-### 3. Run via CLI or plug into your MCP client
+### 3. Run the CLI or connect an MCP client
 ```bash
 # Research a topic and generate a Markdown citation dossier + SHA-256 snapshots
 firecrawl-research research "Firecrawl v2 search developer index" --limit 3 --snapshot-dir ./snapshots
@@ -78,7 +78,7 @@ firecrawl-research crawl-docs https://docs.firecrawl.dev --search "search" --max
 firecrawl-research verify https://docs.firecrawl.dev/features/scrape "Firecrawl scrape returns clean markdown"
 ```
 
-#### Claude Desktop / Cursor MCP Config
+#### MCP Client Configuration (Cursor and Desktop MCP Clients)
 ```json
 {
   "mcpServers": {
@@ -97,7 +97,7 @@ firecrawl-research verify https://docs.firecrawl.dev/features/scrape "Firecrawl 
 ## Sample Output
 
 ### `verify_url_claim`
-*(Verbatim output from `evaluate_claim_against_markdown` + `sha256_digest` on the sample markdown quote.)*
+Output from `evaluate_claim_against_markdown` and `sha256_digest` on the sample markdown quote:
 ```json
 {
   "url": "https://docs.firecrawl.dev/features/scrape",
@@ -145,7 +145,7 @@ firecrawl-research verify https://docs.firecrawl.dev/features/scrape "Firecrawl 
 
 ## Running Tests
 
-All unit and MCP integration tests run offline using mocked Firecrawl HTTP transports (no API key required):
+Unit and MCP integration tests run offline against mocked Firecrawl HTTP transports, so no API key is required:
 
 ```bash
 pytest -v
@@ -155,4 +155,4 @@ pytest -v
 
 ## License
 
-MIT — built by [Adarsh Kumar](https://github.com/Adda2003).
+MIT. Built by [Adarsh Kumar](https://github.com/Adda2003).
